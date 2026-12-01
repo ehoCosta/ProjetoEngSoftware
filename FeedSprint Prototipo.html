@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeedSprint — Gestão de Feedbacks</title>
+<style>
+:root{--navy:#172554;--blue:#3157d5;--blue2:#eaf0ff;--bg:#f5f7fb;--ink:#202943;--muted:#74809a;--line:#e7ebf2;--white:#fff;--green:#16845b;--amber:#b7791f;--red:#c2414b;--purple:#7754c8;--sidebar:252px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:flex}.sidebar{width:var(--sidebar);background:#172554;color:#dbe4ff;padding:24px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px;color:#fff;font-size:19px;font-weight:800;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:#6e8bff;display:grid;place-items:center;color:#fff;font-weight:900}
+.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8191bd;padding:12px 12px 7px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#c4cee8;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#2a3b70;color:white}.nav .ico{width:18px;text-align:center;font-size:16px}.sidebar-foot{margin-top:auto;border-top:1px solid #344574;padding:16px 8px 0;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:#dce5ff;color:#263c83;display:grid;place-items:center;font-weight:800}.user-mini{min-width:0}.user-mini b{display:block;color:#fff;font-size:12px}.user-mini span{font-size:11px;color:#9eadd2}
+.main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));min-height:100vh}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:3}.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:18px}.topright .role{background:#edf1ff;color:#3452b7;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.content{max-width:1440px;margin:0 auto;padding:30px 34px 50px}.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px}.eyebrow{color:var(--blue);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px}.page h1{font-size:26px;letter-spacing:-.7px;margin:4px 0 5px}.sub{color:var(--muted);margin:0}.btn{border-radius:9px;padding:10px 15px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px}.primary{background:var(--blue);color:white}.primary:hover{background:#2547bb}.secondary{background:white;border:1px solid var(--line);color:#34405b}.soft{background:var(--blue2);color:var(--blue)}.danger{background:#fff0f0;color:var(--red)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px #1c2c4a05}.stat{padding:19px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{font-size:27px;display:block;margin:9px 0 3px;letter-spacing:-1px}.delta{font-size:11px;color:var(--green)}.stat-icon{width:34px;height:34px;border-radius:10px;background:#eef2ff;color:var(--blue);display:grid;place-items:center;font-size:17px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel{padding:20px;margin-bottom:18px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel h3{font-size:14px;margin:0}.muted{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8490a7;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750}.p-blue{background:#eaf0ff;color:#3157d5}.p-green{background:#e6f6ef;color:#16845b}.p-amber{background:#fff4df;color:#a66b12}.p-red{background:#ffebec;color:#bb3f49}.p-purple{background:#f1eaff;color:#7754c8}.bar{height:7px;background:#edf0f6;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:9px}.activity{display:grid;gap:15px}.activity-item{display:flex;gap:12px;align-items:flex-start}.dot{width:9px;height:9px;border-radius:50%;background:#6b85ee;margin-top:5px;flex:none}.activity-item b{font-size:12px}.activity-item p{margin:2px 0;color:var(--muted);font-size:11px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);min-width:150px;font-size:12px}.search{min-width:220px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.formfield label{display:block;font-size:11px;font-weight:700;margin-bottom:6px;color:#58647d}.formfield input,.formfield select,.formfield textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white}.formfield textarea{min-height:85px;resize:vertical}.dropzone{border:1.5px dashed #b8c6eb;background:#f8faff;border-radius:12px;padding:35px;text-align:center;color:var(--muted)}.dropzone b{display:block;color:var(--ink);margin:8px 0}.steps{display:flex;gap:8px;margin:4px 0 22px}.step{padding:8px 12px;border-radius:8px;background:#edf0f6;color:#7b8498;font-size:11px;font-weight:700}.step.active{background:#eaf0ff;color:var(--blue)}.groupcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.group{padding:17px;border:1px solid var(--line);border-radius:11px;background:#fff}.group h3{font-size:14px;margin:0 0 5px}.group .count{font-size:25px;font-weight:800;margin:12px 0 3px}.group p{font-size:11px;color:var(--muted);margin:0 0 13px}.preview{background:#f8faff;border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0}.preview textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px;min-height:70px}
+.notice{background:#fff8e8;border:1px solid #f3e2b7;color:#805d1b;padding:12px 14px;border-radius:9px;font-size:11px;margin-bottom:18px}.empty{padding:32px;text-align:center;color:var(--muted)}.mobilemenu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.groupcards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{width:72px;padding:18px 9px}.brand{padding:4px 9px 25px}.brand span,.navlabel,.nav button .navtext,.user-mini{display:none}.nav button{justify-content:center;padding:12px}.sidebar-foot{justify-content:center}.main{margin-left:72px;width:calc(100% - 72px)}.topbar{padding:0 16px}.content{padding:22px 15px}.cards{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.pagehead{display:block}.pagehead>.btn{margin-top:13px}.groupcards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.topright .role{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">F</div><span>FeedSprint</span></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Visão geral</span></button>
+    <button data-page="parametrizacao"><span class="ico">⇧</span><span class="navtext">Importar planilha</span></button>
+    <button data-page="historico"><span class="ico">◷</span><span class="navtext">Histórico de uploads</span></button>
+    <button data-page="triagem"><span class="ico">☷</span><span class="navtext">Triagem</span></button>
+    <button data-page="apontamentos"><span class="ico">▤</span><span class="navtext">Apontamentos</span></button>
+  </nav>
+  <div class="navlabel">Tratamento</div>
+  <nav class="nav">
+    <button data-page="central"><span class="ico">✉</span><span class="navtext">Central de tratativa</span></button>
+    <button data-page="solicitacoes"><span class="ico">↗</span><span class="navtext">Solicitações</span></button>
+  </nav>
+  <div class="navlabel">Configurações</div>
+  <nav class="nav">
+    <button data-page="admin"><span class="ico">⚙</span><span class="navtext">Administração</span></button>
+  </nav>
+  <div class="sidebar-foot"><div class="avatar">MA</div><div class="user-mini"><b>Mariana Alves</b><span>Analista · demonstração</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">FeedSprint <span class="muted">/</span> <b id="crumb">Visão geral</b></div><div class="topright"><span class="role">AMBIENTE DE DEMONSTRAÇÃO</span><span>●</span><div class="avatar">MA</div></div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="pagehead"><div><div class="eyebrow">Painel de controle</div><h1>Visão geral</h1><p class="sub">Acompanhe o fluxo de feedbacks e o desempenho da operação.</p></div><button class="btn primary" onclick="go('parametrizacao')">＋ Nova importação</button></div>
+ <div class="cards">
+  <div class="card stat"><div class="stat-top">Feedbacks recebidos <span class="stat-icon">▤</span></div><strong>1.284</strong><span class="delta">↑ 12,8% neste mês</span></div>
+  <div class="card stat"><div class="stat-top">Aguardando triagem <span class="stat-icon">◷</span></div><strong>86</strong><span class="muted">Na fila de processamento</span></div>
+  <div class="card stat"><div class="stat-top">Em tratamento <span class="stat-icon">✉</span></div><strong>214</strong><span class="muted">Distribuídos entre corretores</span></div>
+  <div class="card stat"><div class="stat-top">SLA crítico <span class="stat-icon">⚑</span></div><strong>12</strong><span style="color:var(--red);font-size:11px">Precisam de atenção</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead"><h3>Distribuição por etapa</h3><span class="muted">Últimos 30 dias</span></div>
+   <div style="display:grid;gap:15px">
+    <div><div class="stat-top"><span>Importado</span><b>86</b></div><div class="bar"><span style="width:18%"></span></div></div>
+    <div><div class="stat-top"><span>Em triagem</span><b>124</b></div><div class="bar"><span style="width:28%;background:#8c75dc"></span></div></div>
+    <div><div class="stat-top"><span>Encaminhado</span><b>214</b></div><div class="bar"><span style="width:48%;background:#e0a33b"></span></div></div>
+    <div><div class="stat-top"><span>Respondido</span><b>860</b></div><div class="bar"><span style="width:86%;background:#28a879"></span></div></div>
+   </div>
+  </div>
+  <div class="panel"><div class="panelhead"><h3>Atividade recente</h3><span class="muted">Hoje</span></div><div class="activity">
+   <div class="activity-item"><i class="dot"></i><div><b>Importação concluída</b><p>feedbacks_novembro.xlsx · 248 registros</p></div></div>
+   <div class="activity-item"><i class="dot" style="background:#28a879"></i><div><b>Lote de respostas enviado</b><p>Grupo Atendimento · 32 feedbacks</p></div></div>
+   <div class="activity-item"><i class="dot" style="background:#e0a33b"></i><div><b>Solicitação recebida</b><p>Alteração de grupo · há 35 min</p></div></div>
+   <div class="activity-item"><i class="dot" style="background:#8c75dc"></i><div><b>Triagem iniciada</b><p>Importação #IMP-2026-041 · há 1 h</p></div></div>
+  </div></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>Feedbacks recentes</h3><button class="btn soft" onclick="go('apontamentos')">Ver todos</button></div><div class="tablewrap"><table><thead><tr><th>Identificador</th><th>Feedback</th><th>Grupo</th><th>Etapa</th><th>Responsável</th></tr></thead><tbody>
+ <tr><td>#FD-1048</td><td>Demora no retorno da solicitação</td><td>Atendimento</td><td><span class="pill p-amber">ENCAMINHADO</span></td><td>Lucas Ribeiro</td></tr>
+ <tr><td>#FD-1047</td><td>Facilidade na contratação do seguro</td><td>Experiência digital</td><td><span class="pill p-green">RESPONDIDO</span></td><td>Ana Costa</td></tr>
+ <tr><td>#FD-1046</td><td>Dificuldade para atualizar cadastro</td><td>Cadastro</td><td><span class="pill p-blue">EM_TRIAGEM</span></td><td>—</td></tr>
+ </tbody></table></div></div>
+</section>
+
+<section class="page" id="parametrizacao">
+ <div class="pagehead"><div><div class="eyebrow">Entrada de dados</div><h1>Importar planilha</h1><p class="sub">Envie um arquivo e configure o mapeamento das colunas antes de importar.</p></div></div>
+ <div class="steps"><span class="step active">1 · Arquivo</span><span class="step">2 · De-para</span><span class="step">3 · Confirmação</span></div>
+ <div class="panel"><div class="panelhead"><h3>Selecione o arquivo de origem</h3><span class="pill p-blue">CSV ou XLSX</span></div>
+  <div class="dropzone"><div style="font-size:28px">⇧</div><b>Arraste sua planilha até aqui</b><span>ou selecione um arquivo do seu computador</span><p><input type="file" id="fileInput" accept=".csv,.xlsx,.xls"></p><small id="fileName">Tamanho máximo conforme configuração da plataforma.</small></div>
+  <div class="formgrid" style="margin-top:18px"><div class="formfield"><label>Tipo de documento</label><select><option>Feedback de clientes</option><option>Pesquisa NPS</option><option>Outro</option></select></div><div class="formfield"><label>Descrição da importação</label><input placeholder="Ex.: Feedbacks novembro 2026"></div></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn primary" onclick="alert('Protótipo visual: no Bubble, conecte este botão ao workflow de upload e leitura dos cabeçalhos.')">Continuar para mapeamento →</button></div>
+ </div>
+</section>
+
+<section class="page" id="historico">
+ <div class="pagehead"><div><div class="eyebrow">Importações</div><h1>Histórico de uploads</h1><p class="sub">Consulte arquivos processados, resultados e erros de importação.</p></div><button class="btn primary" onclick="go('parametrizacao')">＋ Nova importação</button></div>
+ <div class="panel"><div class="filters"><input class="field search" placeholder="Buscar arquivo ou responsável"><select class="field"><option>Todos os status</option><option>Concluído</option><option>Falha parcial</option><option>Erro</option></select><input class="field" type="date"></div>
+ <div class="tablewrap"><table><thead><tr><th>Arquivo</th><th>Data</th><th>Linhas</th><th>Importados</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+ <tr><td>feedbacks_novembro.xlsx</td><td>01/12/2026</td><td>250</td><td>248</td><td><span class="pill p-green">CONCLUÍDO</span></td><td><button class="btn soft">Ver detalhes</button></td></tr>
+ <tr><td>base_clientes_outubro.csv</td><td>28/11/2026</td><td>180</td><td>172</td><td><span class="pill p-amber">FALHA PARCIAL</span></td><td><button class="btn soft">Ver erros</button></td></tr>
+ <tr><td>pesquisa_nps_2026.xlsx</td><td>25/11/2026</td><td>320</td><td>0</td><td><span class="pill p-red">ERRO</span></td><td><button class="btn soft">Ver detalhes</button></td></tr>
+ </tbody></table></div></div>
+</section>
+
+<section class="page" id="triagem">
+ <div class="pagehead"><div><div class="eyebrow">Processamento</div><h1>Fila de triagem</h1><p class="sub">Inicie ou continue a categorização dos feedbacks importados.</p></div></div>
+ <div class="cards"><div class="card stat"><div class="stat-top">Aguardando <span class="stat-icon">◷</span></div><strong>86</strong></div><div class="card stat"><div class="stat-top">Em andamento <span class="stat-icon">↻</span></div><strong>124</strong></div><div class="card stat"><div class="stat-top">Concluídos hoje <span class="stat-icon">✓</span></div><strong>57</strong></div><div class="card stat"><div class="stat-top">Progresso geral <span class="stat-icon">▥</span></div><strong>72%</strong></div></div>
+ <div class="panel"><div class="panelhead"><h3>Importações disponíveis</h3><span class="muted">Ordenadas por data</span></div><div class="tablewrap"><table><thead><tr><th>Importação</th><th>Registros</th><th>Progresso</th><th>Status</th><th></th></tr></thead><tbody>
+ <tr><td>#IMP-2026-041 · feedbacks_novembro.xlsx</td><td>248</td><td style="min-width:150px"><div class="bar"><span style="width:72%"></span></div></td><td><span class="pill p-blue">EM TRIAGEM</span></td><td><button class="btn primary" onclick="alert('Conecte ao workflow iniciarTriagem/continuarTriagem no Bubble.')">Continuar</button></td></tr>
+ <tr><td>#IMP-2026-040 · base_clientes_outubro.csv</td><td>172</td><td><div class="bar"><span style="width:100%;background:#28a879"></span></div></td><td><span class="pill p-green">CONCLUÍDA</span></td><td><button class="btn secondary">Consultar</button></td></tr>
+ </tbody></table></div></div>
+</section>
+
+<section class="page" id="apontamentos">
+ <div class="pagehead"><div><div class="eyebrow">Base de feedbacks</div><h1>Apontamentos</h1><p class="sub">Consulte e filtre os feedbacks importados e em tratamento.</p></div><button class="btn secondary">⇩ Exportar lista</button></div>
+ <div class="panel"><div class="filters"><input class="field search" placeholder="Buscar por texto ou identificador"><select class="field"><option>Todos os grupos</option><option>Atendimento</option><option>Cadastro</option><option>Experiência digital</option></select><select class="field"><option>Todas as etapas</option><option>IMPORTADO</option><option>EM_TRIAGEM</option><option>ENCAMINHADO</option><option>RESPONDIDO</option></select><input class="field" type="date"></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>Feedback</th><th>Produto</th><th>NPS</th><th>Sentimento</th><th>Grupo</th><th>Etapa</th><th>Corretor</th></tr></thead><tbody>
+ <tr><td>#FD-1048</td><td>Demora no retorno da solicitação</td><td>Auto</td><td>4</td><td><span class="pill p-red">NEGATIVO</span></td><td>Atendimento</td><td><span class="pill p-amber">ENCAMINHADO</span></td><td>Lucas Ribeiro</td></tr>
+ <tr><td>#FD-1047</td><td>Facilidade na contratação do seguro</td><td>Residencial</td><td>10</td><td><span class="pill p-green">POSITIVO</span></td><td>Experiência digital</td><td><span class="pill p-green">RESPONDIDO</span></td><td>Ana Costa</td></tr>
+ <tr><td>#FD-1046</td><td>Dificuldade para atualizar cadastro</td><td>Vida</td><td>5</td><td><span class="pill p-amber">NEUTRO</span></td><td>Cadastro</td><td><span class="pill p-blue">EM_TRIAGEM</span></td><td>—</td></tr>
+ <tr><td>#FD-1045</td><td>Problema na emissão do boleto</td><td>Auto</td><td>3</td><td><span class="pill p-red">NEGATIVO</span></td><td>Financeiro</td><td><span class="pill p-purple">CATEGORIZADO</span></td><td>—</td></tr>
+ </tbody></table></div></div>
+</section>
+
+<section class="page" id="central">
+ <div class="pagehead"><div><div class="eyebrow">Área do corretor</div><h1>Central de tratativa</h1><p class="sub">Organize feedbacks por grupo e responda com mais agilidade.</p></div><span class="pill p-amber">12 SLAs críticos</span></div>
+ <div class="cards"><div class="card stat"><div class="stat-top">Pendentes <span class="stat-icon">✉</span></div><strong>48</strong></div><div class="card stat"><div class="stat-top">Em dia <span class="stat-icon">✓</span></div><strong>36</strong></div><div class="card stat"><div class="stat-top">Vencendo <span class="stat-icon">◷</span></div><strong>8</strong></div><div class="card stat"><div class="stat-top">Vencidos <span class="stat-icon">⚑</span></div><strong>4</strong></div></div>
+ <div class="groupcards">
+  <div class="group"><span class="pill p-blue">GRUPO</span><h3>Atendimento</h3><div class="count">18</div><p>Feedbacks pendentes de resposta</p><div class="bar"><span style="width:65%;background:#e0a33b"></span></div><p style="margin-top:7px">5 com SLA próximo</p><button class="btn primary" style="width:100%;justify-content:center" onclick="openBatch('Atendimento',18)">Responder todos</button></div>
+  <div class="group"><span class="pill p-purple">GRUPO</span><h3>Cadastro</h3><div class="count">12</div><p>Feedbacks pendentes de resposta</p><div class="bar"><span style="width:35%"></span></div><p style="margin-top:7px">2 com SLA próximo</p><button class="btn primary" style="width:100%;justify-content:center" onclick="openBatch('Cadastro',12)">Responder todos</button></div>
+  <div class="group"><span class="pill p-green">GRUPO</span><h3>Experiência digital</h3><div class="count">18</div><p>Feedbacks pendentes de resposta</p><div class="bar"><span style="width:80%;background:#28a879"></span></div><p style="margin-top:7px">1 com SLA próximo</p><button class="btn primary" style="width:100%;justify-content:center" onclick="openBatch('Experiência digital',18)">Responder todos</button></div>
+ </div>
+ <div class="panel" id="batchPanel" style="display:none;margin-top:18px"><div class="panelhead"><div><h3 id="batchTitle">Pré-visualização do lote</h3><span class="muted">Revise e ajuste antes de enviar</span></div><button class="btn secondary" onclick="document.getElementById('batchPanel').style.display='none'">Fechar</button></div>
+  <div class="formfield"><label>Modelo de resposta</label><select class="field" style="width:100%"><option>Retorno padrão — Atendimento</option><option>Agradecimento e orientação</option></select></div>
+  <div id="previews"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" onclick="alert('Protótipo: configure o workflow de criação das Respostas e envio do LoteResposta no Bubble.')">Confirmar envio do lote</button></div>
+ </div>
+</section>
+
+<section class="page" id="solicitacoes">
+ <div class="pagehead"><div><div class="eyebrow">Acompanhamento</div><h1>Solicitações de alteração</h1><p class="sub">Analise pedidos de correção enviados pelos corretores.</p></div></div>
+ <div class="panel"><div class="filters"><select class="field"><option>Todos os status</option><option>Pendente</option><option>Aprovada</option><option>Rejeitada</option></select><select class="field"><option>Todos os tipos</option><option>Troca de grupo</option><option>Troca de vertical/área</option><option>Complementação</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Feedback</th><th>Solicitante</th><th>Tipo</th><th>Justificativa</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+ <tr><td>#FD-1048</td><td>Lucas Ribeiro</td><td>Troca de grupo</td><td>Classificação não corresponde ao relato.</td><td>01/12/2026</td><td><span class="pill p-amber">PENDENTE</span></td><td><button class="btn soft" onclick="alert('Conecte aos workflows aprovar/rejeitar solicitação.')">Analisar</button></td></tr>
+ <tr><td>#FD-1032</td><td>Ana Costa</td><td>Complementação</td><td>Necessário incluir informação adicional.</td><td>30/11/2026</td><td><span class="pill p-green">APROVADA</span></td><td>—</td></tr>
+ </tbody></table></div></div>
+</section>
+
+<section class="page" id="admin">
+ <div class="pagehead"><div><div class="eyebrow">Configurações</div><h1>Administração</h1><p class="sub">Gerencie usuários, categorias, grupos de dor, modelos e notificações.</p></div></div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead"><h3>Usuários</h3><button class="btn primary">＋ Novo usuário</button></div><div class="tablewrap"><table><thead><tr><th>Nome</th><th>Perfil</th><th>Status</th></tr></thead><tbody><tr><td>Mariana Alves</td><td>Analista</td><td><span class="pill p-green">ATIVO</span></td></tr><tr><td>Lucas Ribeiro</td><td>Corretor</td><td><span class="pill p-green">ATIVO</span></td></tr><tr><td>Ana Costa</td><td>Corretor</td><td><span class="pill p-green">ATIVO</span></td></tr></tbody></table></div></div>
+  <div class="panel"><div class="panelhead"><h3>Categorias e grupos</h3><button class="btn secondary">Gerenciar</button></div><div class="activity"><div class="activity-item"><i class="dot"></i><div><b>Atendimento</b><p>Grupo · 18 feedbacks pendentes</p></div></div><div class="activity-item"><i class="dot" style="background:#8c75dc"></i><div><b>Cadastro</b><p>Grupo · 12 feedbacks pendentes</p></div></div><div class="activity-item"><i class="dot" style="background:#28a879"></i><div><b>Experiência digital</b><p>Grupo · 18 feedbacks pendentes</p></div></div></div></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>Modelos de resposta</h3><button class="btn primary">＋ Novo modelo</button></div><div class="tablewrap"><table><thead><tr><th>Título</th><th>Categoria</th><th>Última atualização</th><th>Status</th></tr></thead><tbody><tr><td>Retorno padrão — Atendimento</td><td>Atendimento</td><td>28/11/2026</td><td><span class="pill p-green">ATIVO</span></td></tr><tr><td>Agradecimento e orientação</td><td>Experiência digital</td><td>25/11/2026</td><td><span class="pill p-green">ATIVO</span></td></tr></tbody></table></div></div>
+ <div class="panel"><div class="panelhead"><h3>Registro de notificações por e-mail</h3><span class="muted">Últimos envios</span></div><div class="tablewrap"><table><thead><tr><th>Destinatário</th><th>Feedback</th><th>Etapa</th><th>Status</th></tr></thead><tbody><tr><td>lucas@exemplo.com</td><td>#FD-1048</td><td>ENCAMINHADO</td><td><span class="pill p-green">ENVIADO</span></td></tr><tr><td>ana@exemplo.com</td><td>#FD-1047</td><td>RESPONDIDO</td><td><span class="pill p-green">ENVIADO</span></td></tr></tbody></table></div></div>
+</section>
+</div>
+</main>
+</div>
+<script>
+const titles={dashboard:"Visão geral",parametrizacao:"Importar planilha",historico:"Histórico de uploads",triagem:"Triagem",apontamentos:"Apontamentos",central:"Central de tratativa",solicitacoes:"Solicitações",admin:"Administração"};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=titles[id]||id;window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileName').textContent=f?`Arquivo selecionado: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:"Tamanho máximo conforme configuração da plataforma."});
+function openBatch(group,n){document.getElementById('batchPanel').style.display='block';document.getElementById('batchTitle').textContent=`Pré-visualização · ${group} (${n} feedbacks)`;document.getElementById('previews').innerHTML=[1,2,3].map((x)=>`<div class="preview"><b>Feedback de demonstração #${1040+x}</b><p class="muted">Modelo aplicado automaticamente. Revise o texto antes do envio.</p><textarea>Olá, {{nome_segurado}}! Agradecemos por compartilhar sua experiência. Registramos seu feedback sobre ${group.toLowerCase()} e nossa equipe está trabalhando para melhorar continuamente. Atenciosamente, {{nome_corretor}}.</textarea></div>`).join('')+`<p class="muted">Exibindo 3 exemplos de ${n} respostas previstas.</p>`;document.getElementById('batchPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+</script>
+</body>
+</html>
